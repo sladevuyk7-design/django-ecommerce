@@ -1,0 +1,28 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h2>Your cart</h2>
+<table>
+    <tr><th>Product</th><th>Store</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+    {% for row in cart %}
+    <tr>
+        <td>{{ row.product.name }}</td>
+        <td>{{ row.product.store.name }}</td>
+        <td>{{ row.quantity }}</td>
+        <td>R{{ row.total }}</td>
+        <td>
+            <form method="post" action="{% url 'cart_remove' row.product.id %}" class="inline-form">
+                {% csrf_token %}<button type="submit" class="btn-danger btn-small">Remove</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Your cart is empty.</td></tr>
+    {% endfor %}
+</table>
+<p class="total-row">Total: R{{ cart.get_total_price }}</p>
+<div class="actions">
+    <a class="btn btn-secondary" href="{% url 'home' %}">Continue shopping</a>
+    <a class="btn" href="{% url 'checkout' %}">Proceed to checkout</a>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Order #{{ order.id }} completed</h2>
+    <table>
+        <tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr>
+        {% for item in order.items.all %}
+        <tr><td>{{ item.product_name }}</td><td>{{ item.quantity }}</td><td>R{{ item.line_total }}</td></tr>
+        {% endfor %}
+    </table>
+    <p class="total-row">Total: R{{ order.total }}</p>
+    <p class="muted">An invoice email is sent to the address on your account. In development, check the terminal.</p>
+    <a class="btn" href="{% url 'home' %}">Back to products</a>
+</div>
+{% endblock %}

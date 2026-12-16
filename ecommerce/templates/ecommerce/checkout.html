@@ -1,0 +1,17 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h2>Checkout</h2>
+<table>
+    <tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr>
+    {% for row in cart %}
+    <tr><td>{{ row.product.name }}</td><td>{{ row.quantity }}</td><td>R{{ row.total }}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">Your cart is empty.</td></tr>
+    {% endfor %}
+</table>
+<p class="total-row">Total: R{{ cart.get_total_price }}</p>
+{% if cart|length %}
+<form method="post">{% csrf_token %}<button type="submit">Confirm order</button></form>
+{% endif %}
+{% endblock %}

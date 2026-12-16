@@ -1,0 +1,46 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Reviews{% endblock %}
+{% block content %}
+<h2>Reviews of my products</h2>
+<p class="muted">Newest first. Only products that have been reviewed are shown, and only your own products.</p>
+
+<form method="get" class="card filter-bar">
+    <div>
+        <label for="store">Store</label>
+        <select id="store" name="store">
+            <option value="">All my stores</option>
+            {% for store in stores %}
+                <option value="{{ store.id }}" {% if selected_store == store.id|stringformat:"s" %}selected{% endif %}>{{ store.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <button type="submit">Apply</button>
+        <a class="btn btn-secondary" href="{% url 'vendor_reviews' %}">Reset</a>
+    </div>
+</form>
+
+<p class="muted">{{ page_obj.paginator.count }} review{{ page_obj.paginator.count|pluralize }}</p>
+
+{% for review in page_obj %}
+<div class="card">
+    <strong>{{ review.product.name }}</strong>
+    <span class="muted">&middot; Store: {{ review.product.store.name }}</span>
+    <p>{{ review.rating }}/5 &mdash; {{ review.comment }}</p>
+    <div class="muted">by {{ review.buyer.username }} on {{ review.created_at|date:"j M Y, H:i" }}
+        {% if review.verified_purchase %}<span class="badge badge-verified">Verified purchase</span>
+        {% else %}<span class="badge badge-unverified">Unverified</span>{% endif %}
+    </div>
+</div>
+{% empty %}
+<p>None of your products have been reviewed yet.</p>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}<a class="btn btn-secondary btn-small" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">&laquo; Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="btn btn-secondary btn-small" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

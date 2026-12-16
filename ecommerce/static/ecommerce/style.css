@@ -1,0 +1,162 @@
+/* Basic styling for the Django eCommerce app (loaded from base.html). */
+:root {
+    --primary: #2f5bea;
+    --primary-dark: #2346b8;
+    --danger: #c0392b;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #dfe3ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Header / navigation ---------- */
+.site-header { background: #111827; color: #fff; }
+.profile-bar {
+    background: #1f2937;
+    font-size: 0.85rem;
+    padding: 0.4rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    align-items: center;
+}
+.profile-bar .guest { color: #9ca3af; }
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.badge-vendor { background: #f59e0b; color: #1f2937; }
+.badge-buyer { background: #10b981; color: #052e1f; }
+.badge-admin { background: #8b5cf6; color: #fff; }
+.badge-verified { background: #d1fae5; color: #065f46; }
+.badge-unverified { background: #e5e7eb; color: #374151; }
+
+.nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+}
+.brand { font-size: 1.4rem; font-weight: 700; color: #fff; }
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.nav-links a, .nav-links button {
+    color: #e5e7eb;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+.nav-links a:hover, .nav-links button:hover { background: #374151; text-decoration: none; }
+.nav-links form { display: inline; margin: 0; }
+
+/* ---------- Layout ---------- */
+main { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+h2 { margin-top: 0; }
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.card h3 { margin: 0 0 0.3rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.price { font-weight: 700; font-size: 1.1rem; }
+
+/* ---------- Messages ---------- */
+.messages { list-style: none; padding: 0; margin: 0 0 1rem; }
+.messages li { padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid; }
+.messages .success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.messages .error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.messages .warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.messages .info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+/* ---------- Forms & buttons ---------- */
+form p { margin: 0 0 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="search"], textarea, select {
+    width: 100%;
+    max-width: 480px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+}
+.helptext, form p span.helptext { display: block; color: var(--muted); font-size: 0.8rem; }
+.errorlist { color: var(--danger); list-style: none; padding: 0; margin: 0 0 0.3rem; font-size: 0.9rem; }
+
+.btn, button[type="submit"] {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn:hover, button[type="submit"]:hover { background: var(--primary-dark); text-decoration: none; }
+.btn-secondary { background: #e5e7eb; color: var(--text); }
+.btn-secondary:hover { background: #d1d5db; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #962d22; }
+.btn-small { padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+.nav-links button[type="submit"] { background: none; padding: 0.4rem 0.8rem; font-weight: normal; }
+.inline-form { display: inline; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+
+/* Filter bar */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-end; }
+.filter-bar > div { flex: 1 1 180px; }
+.filter-bar input, .filter-bar select { max-width: 100%; }
+
+/* ---------- Products / reviews ---------- */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.product-grid .card { margin-bottom: 0; display: flex; flex-direction: column; }
+.reviews { margin-top: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.6rem; font-size: 0.9rem; }
+.review { margin-bottom: 0.6rem; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); }
+th { background: #eef1f8; }
+.total-row { font-size: 1.2rem; font-weight: 700; margin: 1rem 0; }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; gap: 0.8rem; align-items: center; justify-content: center; margin-top: 1.5rem; }
+
+/* ---------- Auth pages ---------- */
+.narrow { max-width: 520px; margin: 0 auto; }

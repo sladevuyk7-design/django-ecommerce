@@ -1,0 +1,35 @@
+    <section class="card">
+        <h3>{{ product.name }}</h3>
+        <p class="muted">Store: <a href="{% url 'store_detail' product.store_id %}">{{ product.store.name }}</a></p>
+        <p>{{ product.description }}</p>
+        <p><span class="price">R{{ product.price }}</span> &middot; <span class="muted">{{ product.stock }} in stock</span></p>
+
+        {% if user.is_authenticated and user.is_vendor %}
+            {# Vendors can read reviews but cannot shop or review. #}
+        {% else %}
+            <form method="post" action="{% url 'cart_add' product.id %}">
+                {% csrf_token %}
+                <label for="qty-{{ product.id }}">Quantity</label>
+                <input type="number" id="qty-{{ product.id }}" name="quantity" min="1" max="{{ product.stock }}" value="1" style="width:90px">
+                <button type="submit" {% if product.stock == 0 %}disabled{% endif %}>Add to cart</button>
+            </form>
+            {% if user.is_authenticated %}
+                <div class="actions"><a href="{% url 'review_create' product.id %}">Leave a review</a></div>
+            {% endif %}
+        {% endif %}
+
+        <div class="reviews">
+            <strong>Reviews</strong>
+            {% for review in product.reviews.all %}
+                <div class="review">
+                    {{ review.rating }}/5 &mdash; {{ review.comment }}
+                    <div class="muted">by {{ review.buyer.username }}
+                        {% if review.verified_purchase %}<span class="badge badge-verified">Verified purchase</span>
+                        {% else %}<span class="badge badge-unverified">Unverified</span>{% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <p class="muted">No reviews yet.</p>
+            {% endfor %}
+        </div>
+    </section>

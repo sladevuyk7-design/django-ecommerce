@@ -1,0 +1,25 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}{{ store.name }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'browse_stores' %}">&laquo; All stores</a></p>
+<h2>{{ store.name }}</h2>
+<p class="muted">Vendor: <a href="{% url 'vendor_detail' store.owner_id %}">{{ store.owner.username }}</a></p>
+<p>{{ store.description }}</p>
+
+<p class="muted">{{ page_obj.paginator.count }} product{{ page_obj.paginator.count|pluralize }} in this store</p>
+<div class="product-grid">
+{% for product in page_obj %}
+    {% include "ecommerce/_product_card.html" %}
+{% empty %}
+    <p>This store has no products yet.</p>
+{% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}<a class="btn btn-secondary btn-small" href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="btn btn-secondary btn-small" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

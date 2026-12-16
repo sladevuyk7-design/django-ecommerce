@@ -1,0 +1,17 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}{{ vendor.username }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'vendor_list' %}">&laquo; All vendors</a></p>
+<h2>Stores of {{ vendor.username }}</h2>
+<div class="product-grid">
+{% for store in stores %}
+    <section class="card">
+        <h3><a href="{% url 'store_detail' store.id %}">{{ store.name }}</a></h3>
+        <p>{{ store.description }}</p>
+        <div class="actions"><a class="btn btn-small" href="{% url 'store_detail' store.id %}">View products</a></div>
+    </section>
+{% empty %}
+    <p>This vendor has no stores yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Django eCommerce{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'ecommerce/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+    {# Profile bar: always shows who is signed in and which role they have. #}
+    <div class="profile-bar">
+        {% if user.is_authenticated %}
+            <span>Signed in as <strong>{{ user.username }}</strong></span>
+            {% if user.is_superuser %}
+                <span class="badge badge-admin">Administrator</span>
+            {% elif user.is_vendor %}
+                <span class="badge badge-vendor">Vendor</span>
+            {% else %}
+                <span class="badge badge-buyer">Buyer</span>
+            {% endif %}
+            {% if user.email %}<span class="muted">{{ user.email }}</span>{% endif %}
+        {% else %}
+            <span class="guest">Browsing as guest</span>
+        {% endif %}
+    </div>
+    <div class="nav-bar">
+        <a class="brand" href="{% url 'home' %}">Django eCommerce</a>
+        <nav class="nav-links">
+            {% if user.is_authenticated and user.is_vendor %}
+                {# Vendor menu: My Stores first, then Products; no cart and no orders. #}
+                <a href="{% url 'store_list' %}">My Stores</a>
+                <a href="{% url 'home' %}">Products</a>
+                <a href="{% url 'vendor_reviews' %}">Reviews</a>
+                <a href="{% url 'vendor_list' %}">Vendors</a>
+                <a href="{% url 'browse_stores' %}">Stores</a>
+            {% else %}
+                {# Guest / buyer menu #}
+                <a href="{% url 'home' %}">Products</a>
+                <a href="{% url 'vendor_list' %}">Vendors</a>
+                <a href="{% url 'browse_stores' %}">Stores</a>
+                <a href="{% url 'cart_detail' %}">Cart ({{ cart_count }})</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'order_list' %}">My Orders</a>
+                {% endif %}
+            {% endif %}
+            <a href="{% url 'external_posts' %}">External Posts</a>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}<button type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+<main>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
